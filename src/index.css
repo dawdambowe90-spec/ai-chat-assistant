@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Light Glass Theme */
+  --background: 210 40% 98%; /* Soft White/Gray */
+  --foreground: 222 47% 11%; /* Deep Slate */
+
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 47% 11%;
+
+  /* Organic Blue/Teal/Green Gradients */
+  --primary: 199 89% 48%; /* Organic Blue/Teal */
+  --primary-foreground: 210 40% 98%;
+
+  --secondary: 210 40% 96%;
+  --secondary-foreground: 222 47% 11%;
+
+  --muted: 210 40% 96%;
+  --muted-foreground: 215 16% 47%;
+
+  --accent: 160 84% 39%; /* Organic Green/Teal */
+  --accent-foreground: 210 40% 98%;
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 210 40% 98%;
+
+  --border: 214 32% 91%;
+  --input: 214 32% 91%;
+  --ring: 199 89% 48%;
+
+  --radius: 1rem; /* Softer, organic radius */
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-feature-settings: "rlig" 1, "calt" 1;
+  font-family: 'Outfit', 'Inter', sans-serif; /* Modern, clean font */
+  
+  /* Light Organic/Glass Background */
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(14, 165, 233, 0.15), transparent 40%), 
+    radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.15), transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.05), transparent 60%);
+  background-attachment: fixed;
+}
+
+/* White Glass Effect */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+}
+
+/* Glass Hover Interaction */
+.glass-hover:hover {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(14, 165, 233, 0.3);
+  box-shadow: 0 8px 30px rgba(14, 165, 233, 0.15);
+  transform: translateY(-1px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-input {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  color: hsl(var(--foreground));
+}
+
+.glass-input:focus {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: hsl(var(--primary));
+  box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.1);
+}
+
+.glass-input::placeholder {
+  color: hsl(var(--muted-foreground));
+}
+
+/* refined Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.2);
+}
